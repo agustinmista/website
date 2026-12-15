@@ -1,12 +1,41 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Agustín Mista" />
     <meta name="robots" content="index, follow" />
-    <meta name="Description" lang="en" content="Personal page" />
+    <meta name="description" content="Personal page of Agustín Mista" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4efe3" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = null;
+        try {
+          theme = window.localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+        root.classList.add("js");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            theme === "dark" ? "#1c1915" : "#f4efe3"
+          );
+        }
+      })();
+    </script>
 
     <link rel="shortcut icon" href="../../assets/img/favicon.ico" />
     <link rel="stylesheet" href="../../css/style.css" />
@@ -18,61 +47,50 @@
   </head>
 
   <body>
-    <header class="container">
-      <nav>
-        <ul>
-          <li>
-            <hgroup>
-              <h1><a href="../../">Agustín Mista</a></h1>
-              <h2>
-                <i>
-                  // Haskell Engineer at Tweag<br />
-                  // Ph.D. in Computer Science
-                </i>
-              </h2>
-            </hgroup>
-          </li>
-        </ul>
-        <ul>
-          <li>
-            <a class="primary" id="burger">
-              <svg viewBox="0 0 100 200" width="50" height="50">
-                <rect y="0" width="100" height="15" rx="5"></rect>
-                <rect y="30" width="100" height="15" rx="5"></rect>
-                <rect y="60" width="100" height="15" rx="5"></rect>
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <div class="grid" id="links">
-        <button class="primary" onclick="window.location.href = '/pubs'">
-          <b>Publications</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/blog'">
-          <b>Blog</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/teaching'">
-          <b>Teaching</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/contact'">
-          <b>Contact</b>
-        </button>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-head" id="site-header">
+      <div class="wrap head-inner">
+        <a class="brand" href="../../" aria-label="Agustín Mista — Home">
+          <span class="brand-name">Agustín Mista</span>
+          <span class="brand-tag">
+            <span>Haskell Engineer at Tweag</span>
+            <span>Ph.D. in Computer Science</span>
+          </span>
+        </a>
+
+        <div class="head-tools">
+          <nav class="nav" id="site-nav" aria-label="Primary">
+            <a href="../../#latest-posts">Blog</a>
+            <a href="../../#latest-publications">Publications</a>
+            <a href="../../#contact">Contact</a>
+          </nav>
+
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path>
+            </svg>
+            <span class="theme-toggle-label">Light</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main class="container"><header>
-  <h3>Generating Random Structurally Rich Algebraic Data Type Values</h3>
-  <p>
-    <b>Agustín Mista and Alejandro Russo</b>
-    <br />
-    14th IEEE/ACM International Workshop on Automation of Software Test (2019) 
-  </p>
-</header>
+    <main class="wrap page-main" id="content"><div class="page page-narrow">
+  <header class="page-header pub-header">
+    <h1 class="page-title">Generating Random Structurally Rich Algebraic Data Type Values</h1>
+    <p class="page-authors">Agustín Mista and Alejandro Russo</p>
+    <p class="page-venue">14th IEEE/ACM International Workshop on Automation of Software Test (2019)</p>
+    
+  </header>
 
-<article>
-  <h4>Abstract</h4>
-  <p>Automatic generation of random values described by algebraic data types (ADTs)
+  <article class="prose pub-abstract">
+    <h2>Abstract</h2>
+    <p>Automatic generation of random values described by algebraic data types (ADTs)
 is often a hard task. State-of-the-art random testing tools can automatically
 synthesize random data generators based on ADTs definitions. In that manner,
 generated values comply with the structure described by ADTs, something that
@@ -87,23 +105,29 @@ compiletime guarantees about their distributions. Using compile-time
 predictions, we provide a heuristic that tries to adjust the distribution of
 generators to what developers might want. We report on preliminary experiments
 where our approach shows encouraging results.</p>
-</article>
+  </article>
 
-<footer>
-  <div role="group" style="width: 15%">
-     <a role="button" class="primary" href="../../assets/pdf/ast19.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://dl.acm.org/citation.cfm?id=3338669">CITE</a> 
-  </div>
-</footer>
+  <footer class="pub-footer">
+    <div class="actions" role="group" aria-label="Publication actions">
+      
+      <a class="button button-primary" href="../../assets/pdf/ast19.pdf">PDF</a>
+       
+      <a class="button button-ghost" href="https://dl.acm.org/citation.cfm?id=3338669">CITE</a>
+      
+    </div>
+  </footer>
+</div>
 </main>
 
-    <footer class="container">
-      <small>
-        Built using
-        <a href="https://jaspervdj.be/hakyll">Hakyll</a> and
-        <a href="https://picocss.com/">Pico</a> •
-        <a href="https://github.com/agustinmista/website">Source code</a>
-      </small>
+    <footer class="site-foot">
+      <div class="wrap foot-inner">
+        <p>
+          Built using <a href="https://jaspervdj.be/hakyll">Hakyll</a>
+        </p>
+        <p>
+          <a href="https://github.com/agustinmista/website">Source code</a>
+        </p>
+      </div>
     </footer>
   </body>
 </html>

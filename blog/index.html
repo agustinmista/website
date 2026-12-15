@@ -1,12 +1,41 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Agustín Mista" />
     <meta name="robots" content="index, follow" />
-    <meta name="Description" lang="en" content="Personal page" />
+    <meta name="description" content="Personal page of Agustín Mista" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4efe3" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = null;
+        try {
+          theme = window.localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+        root.classList.add("js");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            theme === "dark" ? "#1c1915" : "#f4efe3"
+          );
+        }
+      })();
+    </script>
 
     <link rel="shortcut icon" href="../assets/img/favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -18,109 +47,110 @@
   </head>
 
   <body>
-    <header class="container">
-      <nav>
-        <ul>
-          <li>
-            <hgroup>
-              <h1><a href="../">Agustín Mista</a></h1>
-              <h2>
-                <i>
-                  // Haskell Engineer at Tweag<br />
-                  // Ph.D. in Computer Science
-                </i>
-              </h2>
-            </hgroup>
-          </li>
-        </ul>
-        <ul>
-          <li>
-            <a class="primary" id="burger">
-              <svg viewBox="0 0 100 200" width="50" height="50">
-                <rect y="0" width="100" height="15" rx="5"></rect>
-                <rect y="30" width="100" height="15" rx="5"></rect>
-                <rect y="60" width="100" height="15" rx="5"></rect>
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <div class="grid" id="links">
-        <button class="primary" onclick="window.location.href = '/pubs'">
-          <b>Publications</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/blog'">
-          <b>Blog</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/teaching'">
-          <b>Teaching</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/contact'">
-          <b>Contact</b>
-        </button>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-head" id="site-header">
+      <div class="wrap head-inner">
+        <a class="brand" href="../" aria-label="Agustín Mista — Home">
+          <span class="brand-name">Agustín Mista</span>
+          <span class="brand-tag">
+            <span>Haskell Engineer at Tweag</span>
+            <span>Ph.D. in Computer Science</span>
+          </span>
+        </a>
+
+        <div class="head-tools">
+          <nav class="nav" id="site-nav" aria-label="Primary">
+            <a href="../#latest-posts">Blog</a>
+            <a href="../#latest-publications">Publications</a>
+            <a href="../#contact">Contact</a>
+          </nav>
+
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path>
+            </svg>
+            <span class="theme-toggle-label">Light</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main class="container"><header>
-  <h3>Blog</h3>
-  <p>
+    <main class="wrap page-main" id="content"><header class="page-header">
+  <h1 class="page-title">Blog</h1>
+  <p class="lede">
     Short and infrequent posts about <i>stuff</i>. Feed available
     <a href="../atom.xml">here</a>.
   </p>
 </header>
-
-<article>
-  <strong><a href="../blog/itisover">It's over</a> </strong>
-  <br />
-  2023-06-19
-</article>
-
-<article>
-  <strong><a href="../blog/dymamic-jobs-github-actions">Creating CI jobs dynamically in GitHub</a> </strong>
-  <br />
-  2023-01-15
-</article>
-
-<article>
-  <strong><a href="../blog/devcontainer-cabal-store">Persistent cabal store in Haskell devcontainers</a> </strong>
-  <br />
-  2023-01-14
-</article>
-
-<article>
-  <strong><a href="../blog/works-on-my-machine">Works on my machine™</a> </strong>
-  <br />
-  2022-12-12
-</article>
-
-<article>
-  <strong><a href="../blog/bibtool">Dusting the bookshelf</a> </strong>
-  <br />
-  2022-11-30
-</article>
-
-<article>
-  <strong><a href="../blog/hello">Hello, world!</a> </strong>
-  <br />
-  2022-11-25
-</article>
-
-<article>
-  <strong><a href="../blog/test">Syntax test</a> </strong>
-  <br />
-  2018-06-03
-</article>
-
+<ol class="rows rows-posts">
+  
+  <li>
+    <a class="row-link" href="../blog/itisover">
+      <time class="meta" datetime="2023-06-19">2023-06-19</time>
+      <span class="title">It's over</span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="row-link" href="../blog/dymamic-jobs-github-actions">
+      <time class="meta" datetime="2023-01-15">2023-01-15</time>
+      <span class="title">Creating CI jobs dynamically in GitHub</span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="row-link" href="../blog/devcontainer-cabal-store">
+      <time class="meta" datetime="2023-01-14">2023-01-14</time>
+      <span class="title">Persistent cabal store in Haskell devcontainers</span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="row-link" href="../blog/works-on-my-machine">
+      <time class="meta" datetime="2022-12-12">2022-12-12</time>
+      <span class="title">Works on my machine™</span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="row-link" href="../blog/bibtool">
+      <time class="meta" datetime="2022-11-30">2022-11-30</time>
+      <span class="title">Dusting the bookshelf</span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="row-link" href="../blog/hello">
+      <time class="meta" datetime="2022-11-25">2022-11-25</time>
+      <span class="title">Hello, world!</span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="row-link" href="../blog/test">
+      <time class="meta" datetime="2018-06-03">2018-06-03</time>
+      <span class="title">Syntax test</span>
+    </a>
+  </li>
+  
+</ol>
 
 </main>
 
-    <footer class="container">
-      <small>
-        Built using
-        <a href="https://jaspervdj.be/hakyll">Hakyll</a> and
-        <a href="https://picocss.com/">Pico</a> •
-        <a href="https://github.com/agustinmista/website">Source code</a>
-      </small>
+    <footer class="site-foot">
+      <div class="wrap foot-inner">
+        <p>
+          Built using <a href="https://jaspervdj.be/hakyll">Hakyll</a>
+        </p>
+        <p>
+          <a href="https://github.com/agustinmista/website">Source code</a>
+        </p>
+      </div>
     </footer>
   </body>
 </html>

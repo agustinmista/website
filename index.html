@@ -1,12 +1,41 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Agustín Mista" />
     <meta name="robots" content="index, follow" />
-    <meta name="Description" lang="en" content="Personal page" />
+    <meta name="description" content="Personal page of Agustín Mista" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4efe3" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = null;
+        try {
+          theme = window.localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+        root.classList.add("js");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            theme === "dark" ? "#1c1915" : "#f4efe3"
+          );
+        }
+      })();
+    </script>
 
     <link rel="shortcut icon" href="./assets/img/favicon.ico" />
     <link rel="stylesheet" href="./css/style.css" />
@@ -18,97 +47,159 @@
   </head>
 
   <body>
-    <header class="container">
-      <nav>
-        <ul>
-          <li>
-            <hgroup>
-              <h1><a href="./">Agustín Mista</a></h1>
-              <h2>
-                <i>
-                  // Haskell Engineer at Tweag<br />
-                  // Ph.D. in Computer Science
-                </i>
-              </h2>
-            </hgroup>
-          </li>
-        </ul>
-        <ul>
-          <li>
-            <a class="primary" id="burger">
-              <svg viewBox="0 0 100 200" width="50" height="50">
-                <rect y="0" width="100" height="15" rx="5"></rect>
-                <rect y="30" width="100" height="15" rx="5"></rect>
-                <rect y="60" width="100" height="15" rx="5"></rect>
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <div class="grid" id="links">
-        <button class="primary" onclick="window.location.href = '/pubs'">
-          <b>Publications</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/blog'">
-          <b>Blog</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/teaching'">
-          <b>Teaching</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/contact'">
-          <b>Contact</b>
-        </button>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-head" id="site-header">
+      <div class="wrap head-inner">
+        <a class="brand" href="./" aria-label="Agustín Mista — Home">
+          <span class="brand-name">Agustín Mista</span>
+          <span class="brand-tag">
+            <span>Haskell Engineer at Tweag</span>
+            <span>Ph.D. in Computer Science</span>
+          </span>
+        </a>
+
+        <div class="head-tools">
+          <nav class="nav" id="site-nav" aria-label="Primary">
+            <a href="./#latest-posts">Blog</a>
+            <a href="./#latest-publications">Publications</a>
+            <a href="./#contact">Contact</a>
+          </nav>
+
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path>
+            </svg>
+            <span class="theme-toggle-label">Light</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main class="container"><h3 id="about-me">About me</h3>
+    <main class="wrap page-main" id="content"><h3 id="about-me">About me</h3>
 <article>
 <p>Hej! I’m a software engineer based in Sweden.</p>
 <p>My weapons of choice are <a href="https://www.haskell.org/">Haskell</a> and <a href="https://nixos.org/">Nix</a>, but I also have experience with a variety of other languages and tools. My professional interests include automated testing, programming languages design and implementation, digital electronics, low-level programming, web development, among many others.</p>
-<p>I hold a Ph.D. in Computer Science from <a href="https://chalmers.se">Chalmers University of Technology</a>, where I conducted <a href="./pubs">my research</a> under the guidance of <a href="http://www.cse.chalmers.se/~russo">Alejandro Russo</a>. Before that, I received a Licentiate Degree in Computer Science from the <a href="https://unr.edu.ar">National University of Rosarion</a>.</p>
-<p>I’m currently working as a Haskell engineer at <a href="https://tweag.io">Tweag</a> (part of <a href="https://moduscreate.com">Modus Create</a>) on highly-specialized projects. Previously, I focused on developing reproducible build environments at <a href="https://zenseact.com">Zenseact</a> and worked at <a href="https://dpella.io">DPella</a>, where I helped develop the pilot version of their custom <a href="https://en.wikipedia.org/wiki/Differential_privacy">differentially-private</a> programming language.</p>
-<p>I also write about <a href="./blog">random stuff</a> sometimes. Not as much as I’d like, though.</p>
+<p>I hold a Ph.D. in Computer Science from <a href="https://chalmers.se">Chalmers University of Technology</a>, where I conducted my research on <a href="./pubs">automated software testing</a> under the guidance of <a href="http://www.cse.chalmers.se/~russo">Alejandro Russo</a>. Before that, I received a Licentiate Degree in Computer Science from the <a href="https://unr.edu.ar">National University of Rosario</a>.</p>
+<p>I’m currently working as a Haskell engineer at <a href="https://tweag.io">Tweag</a> (part of <a href="https://moduscreate.com">Modus Create</a>) on highly-specialized projects. Previously, I focused on developing reproducible build environments at <a href="https://zenseact.com">Zenseact</a> and worked at <a href="https://dpella.io">DPella</a>, where I helped develop the pilot version of their custom <a href="https://en.wikipedia.org/wiki/Differential_privacy">differentially-private</a> programming language. During my time at Chalmers, I also served as a teaching assistant of both Bachelor’s and Master’s level courses such as Databases, Concurrent Programming, Advanced Functional Programming, and Technical Writing, among others.</p>
+I also write about <a href="./blog">random stuff</a> sometimes. Not as much as I’d like, though.
 </article>
-<h3 id="latest-posts">Latest posts</h3>
+<h3 id="latest-posts">
+<span>Latest posts</span><a class="section-more" href="./blog">All posts</a>
+</h3>
 <article>
-<span class="math inline"><ul>
+<span class="math inline"><ul class="rows rows-posts compact-list">
   
-  <li>2023-06-19 - <a href="./blog/itisover">It's over</a></li>
+  <li>
+    <a class="row-link" href="./blog/itisover">
+      <time class="meta" datetime="2023-06-19">2023-06-19</time>
+      <span class="title">It's over</span>
+    </a>
+  </li>
   
-  <li>2023-01-15 - <a href="./blog/dymamic-jobs-github-actions">Creating CI jobs dynamically in GitHub</a></li>
+  <li>
+    <a class="row-link" href="./blog/dymamic-jobs-github-actions">
+      <time class="meta" datetime="2023-01-15">2023-01-15</time>
+      <span class="title">Creating CI jobs dynamically in GitHub</span>
+    </a>
+  </li>
   
-  <li>2023-01-14 - <a href="./blog/devcontainer-cabal-store">Persistent cabal store in Haskell devcontainers</a></li>
+  <li>
+    <a class="row-link" href="./blog/devcontainer-cabal-store">
+      <time class="meta" datetime="2023-01-14">2023-01-14</time>
+      <span class="title">Persistent cabal store in Haskell devcontainers</span>
+    </a>
+  </li>
   
-  <li>2022-12-12 - <a href="./blog/works-on-my-machine">Works on my machine™</a></li>
+  <li>
+    <a class="row-link" href="./blog/works-on-my-machine">
+      <time class="meta" datetime="2022-12-12">2022-12-12</time>
+      <span class="title">Works on my machine™</span>
+    </a>
+  </li>
   
-  <li>2022-11-30 - <a href="./blog/bibtool">Dusting the bookshelf</a></li>
+  <li>
+    <a class="row-link" href="./blog/bibtool">
+      <time class="meta" datetime="2022-11-30">2022-11-30</time>
+      <span class="title">Dusting the bookshelf</span>
+    </a>
+  </li>
   
-</ul></span>
+</ul>
+</span>
 </article>
-<h3 id="latest-publications">Latest publications</h3>
+<h3 id="latest-publications">
+<span>Latest publications</span><a class="section-more" href="./pubs">All publications</a>
+</h3>
 <article>
-<span class="math inline"><ul>
+<span class="math inline"><ul class="rows rows-pubs compact-list">
   
-  <li>2023 - <a href="./pubs/phd-chalmers">Language-Based Techniques and Stochastic Models for Automated Testing</a></li>
+  <li>
+    <a class="row-link" href="./pubs/phd-chalmers">
+      <span class="meta">2023</span>
+      <span class="title">Language-Based Techniques and Stochastic Models for Automated Testing</span>
+    </a>
+  </li>
   
-  <li>2023 - <a href="./pubs/icst23">MUTAGEN: Reliable Coverage-Guided, Property-Based Testing using Exhaustive Mutations</a></li>
+  <li>
+    <a class="row-link" href="./pubs/icst23">
+      <span class="meta">2023</span>
+      <span class="title">MUTAGEN: Reliable Coverage-Guided, Property-Based Testing using Exhaustive Mutations</span>
+    </a>
+  </li>
   
-  <li>2021 - <a href="./pubs/icse21-src">MUTAGEN: Faster Mutation-Based Random Testing (extended abstract)</a></li>
+  <li>
+    <a class="row-link" href="./pubs/icse21-src">
+      <span class="meta">2021</span>
+      <span class="title">MUTAGEN: Faster Mutation-Based Random Testing (extended abstract)</span>
+    </a>
+  </li>
   
-  <li>2020 - <a href="./pubs/plas20">Short Paper: Weak Runtime-Irrelevant Typing for Security</a></li>
+  <li>
+    <a class="row-link" href="./pubs/plas20">
+      <span class="meta">2020</span>
+      <span class="title">Short Paper: Weak Runtime-Irrelevant Typing for Security</span>
+    </a>
+  </li>
   
-  <li>2020 - <a href="./pubs/licentiate-chalmers">Automated Derivation of Random Generators for Algebraic Data Types</a></li>
+  <li>
+    <a class="row-link" href="./pubs/licentiate-chalmers">
+      <span class="meta">2020</span>
+      <span class="title">Automated Derivation of Random Generators for Algebraic Data Types</span>
+    </a>
+  </li>
   
-</ul></span>
+</ul>
+</span>
+</article>
+<h3 id="contact">Contact</h3>
+<p>Feel free to ping me if you want to collaborate or just say hi!</p>
+<article>
+<strong>Email:</strong>
+<a href="javascript:location='mailto:\u0061\u0067\u0075\u0073\u0074\u0069\u006e\u0040\u006d\u0069\u0073\u0074\u0061\u002e\u006d\u0065';void 0">
+<script type="text/javascript">
+document.write(
+"\u0061\u0067\u0075\u0073\u0074\u0069\u006e\u0040\u006d\u0069\u0073\u0074\u0061\u002e\u006d\u0065"
+);
+</script>
+<p></a></p>
+<p><strong>GitHub:</strong> <a href="https://github.com/agustinmista"><span class="citation" data-cites="agustinmista">@agustinmista</span></a></p>
+<p><strong>Linkedin:</strong> <a href="https://linkedin.com/in/agustinmista">/in/agustinmista</a></p>
 </article></main>
 
-    <footer class="container">
-      <small>
-        Built using
-        <a href="https://jaspervdj.be/hakyll">Hakyll</a> and
-        <a href="https://picocss.com/">Pico</a> •
-        <a href="https://github.com/agustinmista/website">Source code</a>
-      </small>
+    <footer class="site-foot">
+      <div class="wrap foot-inner">
+        <p>
+          Built using <a href="https://jaspervdj.be/hakyll">Hakyll</a>
+        </p>
+        <p>
+          <a href="https://github.com/agustinmista/website">Source code</a>
+        </p>
+      </div>
     </footer>
   </body>
 </html>

@@ -1,12 +1,41 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Agustín Mista" />
     <meta name="robots" content="index, follow" />
-    <meta name="Description" lang="en" content="Personal page" />
+    <meta name="description" content="Personal page of Agustín Mista" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4efe3" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = null;
+        try {
+          theme = window.localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+        root.classList.add("js");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            theme === "dark" ? "#1c1915" : "#f4efe3"
+          );
+        }
+      })();
+    </script>
 
     <link rel="shortcut icon" href="../../assets/img/favicon.ico" />
     <link rel="stylesheet" href="../../css/style.css" />
@@ -18,76 +47,85 @@
   </head>
 
   <body>
-    <header class="container">
-      <nav>
-        <ul>
-          <li>
-            <hgroup>
-              <h1><a href="../../">Agustín Mista</a></h1>
-              <h2>
-                <i>
-                  // Haskell Engineer at Tweag<br />
-                  // Ph.D. in Computer Science
-                </i>
-              </h2>
-            </hgroup>
-          </li>
-        </ul>
-        <ul>
-          <li>
-            <a class="primary" id="burger">
-              <svg viewBox="0 0 100 200" width="50" height="50">
-                <rect y="0" width="100" height="15" rx="5"></rect>
-                <rect y="30" width="100" height="15" rx="5"></rect>
-                <rect y="60" width="100" height="15" rx="5"></rect>
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <div class="grid" id="links">
-        <button class="primary" onclick="window.location.href = '/pubs'">
-          <b>Publications</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/blog'">
-          <b>Blog</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/teaching'">
-          <b>Teaching</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/contact'">
-          <b>Contact</b>
-        </button>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-head" id="site-header">
+      <div class="wrap head-inner">
+        <a class="brand" href="../../" aria-label="Agustín Mista — Home">
+          <span class="brand-name">Agustín Mista</span>
+          <span class="brand-tag">
+            <span>Haskell Engineer at Tweag</span>
+            <span>Ph.D. in Computer Science</span>
+          </span>
+        </a>
+
+        <div class="head-tools">
+          <nav class="nav" id="site-nav" aria-label="Primary">
+            <a href="../../#latest-posts">Blog</a>
+            <a href="../../#latest-publications">Publications</a>
+            <a href="../../#contact">Contact</a>
+          </nav>
+
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path>
+            </svg>
+            <span class="theme-toggle-label">Light</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main class="container"><header>
-  <h3>Hello, world!</h3>
-  <p>Posted on 2022-11-25 </p>
-</header>
+    <main class="wrap page-main" id="content"><div class="page page-narrow">
+  <header class="page-header">
+    <h1 class="page-title">Hello, world!</h1>
+    <p class="page-meta">
+      Posted on <time datetime="2022-11-25">2022-11-25</time>
+    </p>
+  </header>
 
-<article>
-  <section><p>Hello there!</p>
+  <article class="prose">
+    <p>Hello there!</p>
 <p>It’s been a very long time since I originally built this website with the sole purpose of having my publications in a single place. While doing so, I also found it was quite easy to add the necessary code to generate blog posts (like the one you’re looking at now). So, <em>after all, why not, why shouldn’t I</em>? To the surprise of anybody, I haven’t written anything in the 4 years this site has been up — even though I really wanted to!</p>
 <p>Now, the reasons for not having written anything in 4 years despite really wanting to are probably unsurprising: sometimes I feel I have nothing interesting to say. Other times when I find something interesting that I think I could write about, my immediate reaction is to think “why anybody would want to read about this”. Sometimes I feel the effort needed to write something meaningful isn’t really worth it. Sometimes I’m just tired and I rather zoom out and binge-watch a TV show or play a videogame than write a long existential blob. You know, all the bits in the procrastinator’s army knife.</p>
 <p>But one day (yesterday actually), I stumbled upon <a href="https://tinyprojects.dev/">TinyProjects</a>, a small website full of fun week-long projects. Along with that, Ben (the author) also writes daily posts as a sort of journal. After seeing some of his posts, I fell in love with the idea of writing shorter, more frequent, and more open-ended posts. So that’s what I will try, too.</p>
 <p>But how often should I write before this becomes a chore? Daily is perhaps too much of a commitment, but monthly is definitely too little. Something between these two sounds reasonable, but I’d like to have a more concrete (however arbitrary) timescale to start feeling I’m getting behind. So here’s one: this website’s <a href="https://github.com/agustinmista/website">source code</a> is built and deployed by a GitHub Action. Its code is generated by <a href="https://jaspervdj.be/hakyll/">Hakyll</a>. Hakyll depends on <a href="https://pandoc.org/">Pandoc</a> to translate Markdown into HTML. Pandoc takes some 40 minutes to build inside my GitHub Action, and it would be shameful to waste 40+ minutes of CI time building Hakyll+Pandoc for every new silly post I create. Of course, my CI action uses a cache to keep everything hot’n’ready. But there’s a <a href="https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows#usage-limits-and-eviction-policy">limit</a> to that: GitHub caches action’s dependencies for only 7 days.</p>
-<p>So that’s my target, to write stuff often enough to keep alive my website’s CI cache :)</p></section>
-</article>
+<p>So that’s my target, to write stuff often enough to keep alive my website’s CI cache :)</p>
+  </article>
 
-<footer>
-  <h3>Comments</h3>
-  <script src="https://utteranc.es/client.js" repo="agustinmista/website" issue-term="pathname" label="post" theme="photon-dark" crossorigin="anonymous" async></script>
-</footer>
+  <section class="comments" id="comments" aria-label="Comments">
+    <script src="https://utteranc.es/client.js" repo="agustinmista/website" issue-term="pathname" label="post" theme="github-light" crossorigin="anonymous" async></script>
+    <script>
+      (function () {
+        var theme = document.documentElement.getAttribute("data-theme");
+        var nodes = document.querySelectorAll(
+          'script[src*="utteranc.es/client.js"]'
+        );
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].setAttribute(
+            "theme",
+            theme === "dark" ? "photon-dark" : "github-light"
+          );
+        }
+      })();
+    </script>
+  </section>
+</div>
 </main>
 
-    <footer class="container">
-      <small>
-        Built using
-        <a href="https://jaspervdj.be/hakyll">Hakyll</a> and
-        <a href="https://picocss.com/">Pico</a> •
-        <a href="https://github.com/agustinmista/website">Source code</a>
-      </small>
+    <footer class="site-foot">
+      <div class="wrap foot-inner">
+        <p>
+          Built using <a href="https://jaspervdj.be/hakyll">Hakyll</a>
+        </p>
+        <p>
+          <a href="https://github.com/agustinmista/website">Source code</a>
+        </p>
+      </div>
     </footer>
   </body>
 </html>

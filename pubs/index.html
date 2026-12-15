@@ -1,12 +1,41 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Agustín Mista" />
     <meta name="robots" content="index, follow" />
-    <meta name="Description" lang="en" content="Personal page" />
+    <meta name="description" content="Personal page of Agustín Mista" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4efe3" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = null;
+        try {
+          theme = window.localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        root.setAttribute("data-theme", theme);
+        root.style.colorScheme = theme;
+        root.classList.add("js");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            theme === "dark" ? "#1c1915" : "#f4efe3"
+          );
+        }
+      })();
+    </script>
 
     <link rel="shortcut icon" href="../assets/img/favicon.ico" />
     <link rel="stylesheet" href="../css/style.css" />
@@ -18,227 +47,276 @@
   </head>
 
   <body>
-    <header class="container">
-      <nav>
-        <ul>
-          <li>
-            <hgroup>
-              <h1><a href="../">Agustín Mista</a></h1>
-              <h2>
-                <i>
-                  // Haskell Engineer at Tweag<br />
-                  // Ph.D. in Computer Science
-                </i>
-              </h2>
-            </hgroup>
-          </li>
-        </ul>
-        <ul>
-          <li>
-            <a class="primary" id="burger">
-              <svg viewBox="0 0 100 200" width="50" height="50">
-                <rect y="0" width="100" height="15" rx="5"></rect>
-                <rect y="30" width="100" height="15" rx="5"></rect>
-                <rect y="60" width="100" height="15" rx="5"></rect>
-              </svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <div class="grid" id="links">
-        <button class="primary" onclick="window.location.href = '/pubs'">
-          <b>Publications</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/blog'">
-          <b>Blog</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/teaching'">
-          <b>Teaching</b>
-        </button>
-        <button class="primary" onclick="window.location.href = '/contact'">
-          <b>Contact</b>
-        </button>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-head" id="site-header">
+      <div class="wrap head-inner">
+        <a class="brand" href="../" aria-label="Agustín Mista — Home">
+          <span class="brand-name">Agustín Mista</span>
+          <span class="brand-tag">
+            <span>Haskell Engineer at Tweag</span>
+            <span>Ph.D. in Computer Science</span>
+          </span>
+        </a>
+
+        <div class="head-tools">
+          <nav class="nav" id="site-nav" aria-label="Primary">
+            <a href="../#latest-posts">Blog</a>
+            <a href="../#latest-publications">Publications</a>
+            <a href="../#contact">Contact</a>
+          </nav>
+
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path>
+            </svg>
+            <span class="theme-toggle-label">Light</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main class="container"><header>
-  <h3>Publications</h3>
-  <p>
+    <main class="wrap page-main" id="content"><header class="page-header">
+  <h1 class="page-title">Publications</h1>
+  <p class="lede">
     Peer-reviewed papers, workshop contributions, and the larger pieces I wrote
     during my Ph.D.
   </p>
 </header>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/phd-chalmers">Language-Based Techniques and Stochastic Models for Automated Testing</a> </strong>
-    <br />
-    <strong> Agustín Mista </strong>
-    <br />
-    Chalmers University of Technology (2023) 
-    <br />
-    Ph.D. thesis 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/phd-chalmers.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://research.chalmers.se/en/publication/535733">CITE</a> 
-  </div>
-</article>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/icst23">MUTAGEN: Reliable Coverage-Guided, Property-Based Testing using Exhaustive Mutations</a> </strong>
-    <br />
-    <strong> Agustín Mista and Alejandro Russo </strong>
-    <br />
-    16th IEEE International Conference on Software Testing, Verification and Validation (2023) 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/icst23-preprint.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://ieeexplore.ieee.org/abstract/document/10132245">CITE</a> 
-  </div>
-</article>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/icse21-src">MUTAGEN: Faster Mutation-Based Random Testing (extended abstract)</a> </strong>
-    <br />
-    <strong> Agustín Mista </strong>
-    <br />
-    43rd International Conference on Software Engineering (Student Research Competition) (2021) 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/icse21-src.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://ieeexplore.ieee.org/abstract/document/9402642">CITE</a> 
-  </div>
-</article>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/plas20">Short Paper: Weak Runtime-Irrelevant Typing for Security</a> </strong>
-    <br />
-    <strong> Matthías Páll Gissurarson and Agustín Mista </strong>
-    <br />
-    ACM SIGSAC 15th Workshop on Programming Languages and Analysis for Security (2020) 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/plas20.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://dl.acm.org/doi/10.1145/3411506.3417595">CITE</a> 
-  </div>
-</article>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/licentiate-chalmers">Automated Derivation of Random Generators for Algebraic Data Types</a> </strong>
-    <br />
-    <strong> Agustín Mista </strong>
-    <br />
-    Chalmers University of Technology (2020) 
-    <br />
-    Licentiate thesis 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/licentiate-chalmers.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://research.chalmers.se/en/publication/515535">CITE</a> 
-  </div>
-</article>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/tfp20">BinderAnn: Automated Reification of Source Annotations for Monadic EDSLs</a> </strong>
-    <br />
-    <strong> Agustín Mista and Alejandro Russo </strong>
-    <br />
-    21st International Symposium on Trends in Functional Programming (2020) 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/tfp20.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://link.springer.com/chapter/10.1007/978-3-030-57761-2_2">CITE</a> 
-  </div>
-</article>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/ifl19">Deriving Compositional Random Generators</a> </strong>
-    <br />
-    <strong> Agustín Mista and Alejandro Russo </strong>
-    <br />
-    31st Symposium on Implementation and Application of Functional Languages (2019) 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/ifl19.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://dl.acm.org/doi/abs/10.1145/3412932.3412943">CITE</a> 
-  </div>
-</article>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/ast19">Generating Random Structurally Rich Algebraic Data Type Values</a> </strong>
-    <br />
-    <strong> Agustín Mista and Alejandro Russo </strong>
-    <br />
-    14th IEEE/ACM International Workshop on Automation of Software Test (2019) 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/ast19.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://dl.acm.org/citation.cfm?id=3338669">CITE</a> 
-  </div>
-</article>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/haskell18">Branching Processes for QuickCheck Generators</a> </strong>
-    <br />
-    <strong> Agustín Mista, Alejandro Russo and John Hughes </strong>
-    <br />
-    ACM SIGPLAN Haskell Symposium (2018) 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/haskell18.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://dl.acm.org/citation.cfm?doid=3242744.3242747">CITE</a> 
-  </div>
-</article>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/licentiate-unr">Modelando Generadores de Datos Aleatorios Mediante Procesos Estocásticos</a> </strong>
-    <br />
-    <strong> Agustín Mista </strong>
-    <br />
-    National University of Rosario (2018) 
-    <br />
-    Licentiate thesis (in Spanish) 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/licentiate-unr.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://dcc.fceia.unr.edu.ar/es/lcc/tesinas-grado/tesinas/modelando-generadores-de-datos-aleatorios-mediante-procesos-estoc%C3%A1sticos%E2%80%8B">CITE</a> 
-  </div>
-</article>
-
-<article>
-  <p>
-    <strong> <a href="../pubs/jss17">QuickFuzz testing for fun and profit</a> </strong>
-    <br />
-    <strong> Gustavo Grieco, Martin Ceresa, Agustín Mista and Pablo Buiras </strong>
-    <br />
-    Journal of Systems and Software (2017) 
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-     <a role="button" class="primary" href="../assets/pdf/jss17.pdf">PDF</a> 
-     <a role="button" class="secondary" href="https://dl.acm.org/citation.cfm?id=3163968">CITE</a> 
-  </div>
-</article>
-
+<div class="pub-list">
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2023</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/phd-chalmers">Language-Based Techniques and Stochastic Models for Automated Testing</a></h2>
+      <p class="pub-authors">Agustín Mista</p>
+      <p class="pub-venue">
+        Chalmers University of Technology <span class="pub-venue-year">(2023)</span>
+      </p>
+      
+      <p class="pub-comment">Ph.D. thesis</p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/phd-chalmers.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://research.chalmers.se/en/publication/535733">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2023</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/icst23">MUTAGEN: Reliable Coverage-Guided, Property-Based Testing using Exhaustive Mutations</a></h2>
+      <p class="pub-authors">Agustín Mista and Alejandro Russo</p>
+      <p class="pub-venue">
+        16th IEEE International Conference on Software Testing, Verification and Validation <span class="pub-venue-year">(2023)</span>
+      </p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/icst23-preprint.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://ieeexplore.ieee.org/abstract/document/10132245">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2021</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/icse21-src">MUTAGEN: Faster Mutation-Based Random Testing (extended abstract)</a></h2>
+      <p class="pub-authors">Agustín Mista</p>
+      <p class="pub-venue">
+        43rd International Conference on Software Engineering (Student Research Competition) <span class="pub-venue-year">(2021)</span>
+      </p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/icse21-src.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://ieeexplore.ieee.org/abstract/document/9402642">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2020</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/plas20">Short Paper: Weak Runtime-Irrelevant Typing for Security</a></h2>
+      <p class="pub-authors">Matthías Páll Gissurarson and Agustín Mista</p>
+      <p class="pub-venue">
+        ACM SIGSAC 15th Workshop on Programming Languages and Analysis for Security <span class="pub-venue-year">(2020)</span>
+      </p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/plas20.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://dl.acm.org/doi/10.1145/3411506.3417595">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2020</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/licentiate-chalmers">Automated Derivation of Random Generators for Algebraic Data Types</a></h2>
+      <p class="pub-authors">Agustín Mista</p>
+      <p class="pub-venue">
+        Chalmers University of Technology <span class="pub-venue-year">(2020)</span>
+      </p>
+      
+      <p class="pub-comment">Licentiate thesis</p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/licentiate-chalmers.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://research.chalmers.se/en/publication/515535">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2020</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/tfp20">BinderAnn: Automated Reification of Source Annotations for Monadic EDSLs</a></h2>
+      <p class="pub-authors">Agustín Mista and Alejandro Russo</p>
+      <p class="pub-venue">
+        21st International Symposium on Trends in Functional Programming <span class="pub-venue-year">(2020)</span>
+      </p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/tfp20.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://link.springer.com/chapter/10.1007/978-3-030-57761-2_2">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2019</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/ifl19">Deriving Compositional Random Generators</a></h2>
+      <p class="pub-authors">Agustín Mista and Alejandro Russo</p>
+      <p class="pub-venue">
+        31st Symposium on Implementation and Application of Functional Languages <span class="pub-venue-year">(2019)</span>
+      </p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/ifl19.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://dl.acm.org/doi/abs/10.1145/3412932.3412943">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2019</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/ast19">Generating Random Structurally Rich Algebraic Data Type Values</a></h2>
+      <p class="pub-authors">Agustín Mista and Alejandro Russo</p>
+      <p class="pub-venue">
+        14th IEEE/ACM International Workshop on Automation of Software Test <span class="pub-venue-year">(2019)</span>
+      </p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/ast19.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://dl.acm.org/citation.cfm?id=3338669">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2018</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/haskell18">Branching Processes for QuickCheck Generators</a></h2>
+      <p class="pub-authors">Agustín Mista, Alejandro Russo and John Hughes</p>
+      <p class="pub-venue">
+        ACM SIGPLAN Haskell Symposium <span class="pub-venue-year">(2018)</span>
+      </p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/haskell18.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://dl.acm.org/citation.cfm?doid=3242744.3242747">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2018</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/licentiate-unr">Modelando Generadores de Datos Aleatorios Mediante Procesos Estocásticos</a></h2>
+      <p class="pub-authors">Agustín Mista</p>
+      <p class="pub-venue">
+        National University of Rosario <span class="pub-venue-year">(2018)</span>
+      </p>
+      
+      <p class="pub-comment">Licentiate thesis (in Spanish)</p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/licentiate-unr.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://dcc.fceia.unr.edu.ar/es/lcc/tesinas-grado/tesinas/modelando-generadores-de-datos-aleatorios-mediante-procesos-estoc%C3%A1sticos%E2%80%8B">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">2017</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="../pubs/jss17">QuickFuzz testing for fun and profit</a></h2>
+      <p class="pub-authors">Gustavo Grieco, Martin Ceresa, Agustín Mista and Pablo Buiras</p>
+      <p class="pub-venue">
+        Journal of Systems and Software <span class="pub-venue-year">(2017)</span>
+      </p>
+      
+      <div class="actions" role="group" aria-label="Publication actions">
+        
+        <a class="button button-primary" href="../assets/pdf/jss17.pdf">PDF</a>
+         
+        <a class="button button-ghost" href="https://dl.acm.org/citation.cfm?id=3163968">CITE</a>
+        
+      </div>
+    </div>
+  </article>
+  
+</div>
 
 </main>
 
-    <footer class="container">
-      <small>
-        Built using
-        <a href="https://jaspervdj.be/hakyll">Hakyll</a> and
-        <a href="https://picocss.com/">Pico</a> •
-        <a href="https://github.com/agustinmista/website">Source code</a>
-      </small>
+    <footer class="site-foot">
+      <div class="wrap foot-inner">
+        <p>
+          Built using <a href="https://jaspervdj.be/hakyll">Hakyll</a>
+        </p>
+        <p>
+          <a href="https://github.com/agustinmista/website">Source code</a>
+        </p>
+      </div>
     </footer>
   </body>
 </html>
