@@ -117,9 +117,6 @@ loadPosts = loadAll ("blog/*" .&&. hasVersion "post")
 loadPostSnapshots :: Compiler [Item String]
 loadPostSnapshots = loadAllSnapshots ("blog/*" .&&. hasVersion "post") "content"
 
-loadCourses :: Compiler [Item String]
-loadCourses = loadAll ("teaching/*" .&&. hasVersion "course")
-
 -- * Contexts
 
 -- ** Single item contexts
@@ -144,17 +141,11 @@ postSnapshotsContext = mkListContext "post_snapshots" loadPostSnapshots Nothing
 pubsContext :: Maybe Int -> Context String
 pubsContext = mkListContext "pubs" loadPubs
 
-coursesContext :: Maybe Int -> Context String
-coursesContext = mkListContext "courses" loadCourses
-
 allPostsContext :: Context String
 allPostsContext = postsContext Nothing
 
 allPubsContext :: Context String
 allPubsContext = pubsContext Nothing
-
-allCoursesContext :: Context String
-allCoursesContext = coursesContext Nothing
 
 recentPostsContext :: Int -> Context String
 recentPostsContext n = postsContext (Just n)
