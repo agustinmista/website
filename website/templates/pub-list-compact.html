@@ -1,5 +1,10 @@
-<ul>
+<ul class="rows rows-pubs compact-list">
   $for(pubs)$
-  <li>$year$ - <a href="$url$">$title$</a></li>
+  <li>
+    <a class="row-link" href="$url$">
+      <span class="meta">$year$</span>
+      <span class="title">$title$</span>
+    </a>
+  </li>
   $endfor$
 </ul>

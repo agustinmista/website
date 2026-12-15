@@ -1,7 +1,10 @@
-$for(posts)$
-<article>
-  <strong><a href="$url$">$title$</a> </strong>
-  <br />
-  $date$
-</article>
-$endfor$
+<ol class="rows rows-posts">
+  $for(posts)$
+  <li>
+    <a class="row-link" href="$url$">
+      <time class="meta" datetime="$date$">$date$</time>
+      <span class="title">$title$</span>
+    </a>
+  </li>
+  $endfor$
+</ol>

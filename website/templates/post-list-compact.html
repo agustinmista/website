@@ -1,5 +1,10 @@
-<ul>
+<ul class="rows rows-posts compact-list">
   $for(posts)$
-  <li>$date$ - <a href="$url$">$title$</a></li>
+  <li>
+    <a class="row-link" href="$url$">
+      <time class="meta" datetime="$date$">$date$</time>
+      <span class="title">$title$</span>
+    </a>
+  </li>
   $endfor$
 </ul>

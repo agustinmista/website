@@ -1,21 +1,25 @@
-<header>
-  <h3>$title$</h3>
-  <p>
-    <b>$authors$</b>
-    <br />
-    $venue$ ($year$) $if(comment)$ <br />
-    $comment$ $endif$
-  </p>
-</header>
+<div class="page page-narrow">
+  <header class="page-header pub-header">
+    <h1 class="page-title">$title$</h1>
+    <p class="page-authors">$authors$</p>
+    <p class="page-venue">$venue$ ($year$)</p>
+    $if(comment)$
+    <p class="page-comment">$comment$</p>
+    $endif$
+  </header>
 
-<article>
-  <h4>Abstract</h4>
-  $body$
-</article>
+  <article class="prose pub-abstract">
+    <h2>Abstract</h2>
+    $body$
+  </article>
 
-<footer>
-  <div role="group" style="width: 15%">
-    $if(pdf)$ <a role="button" class="primary" href="$pdf$">PDF</a> $endif$
-    $if(cite)$ <a role="button" class="secondary" href="$cite$">CITE</a> $endif$
-  </div>
-</footer>
+  <footer class="pub-footer">
+    <div class="actions" role="group" aria-label="Publication actions">
+      $if(pdf)$
+      <a class="button button-primary" href="$pdf$">PDF</a>
+      $endif$ $if(cite)$
+      <a class="button button-ghost" href="$cite$">CITE</a>
+      $endif$
+    </div>
+  </footer>
+</div>

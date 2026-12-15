@@ -1,21 +1,38 @@
-<header>
-  <h3>$title$</h3>
-  <p>Posted on $date$ $if(author)$ by $author$ $endif$</p>
-</header>
+<div class="page page-narrow">
+  <header class="page-header">
+    <h1 class="page-title">$title$</h1>
+    <p class="page-meta">
+      Posted on <time datetime="$date$">$date$</time>$if(author)$ by $author$$endif$
+    </p>
+  </header>
 
-<article>
-  <section>$body$</section>
-</article>
+  <article class="prose">
+    $body$
+  </article>
 
-<footer>
-  <h3>Comments</h3>
-  <script
-    src="https://utteranc.es/client.js"
-    repo="agustinmista/website"
-    issue-term="pathname"
-    label="post"
-    theme="photon-dark"
-    crossorigin="anonymous"
-    async
-  ></script>
-</footer>
+  <section class="comments" id="comments" aria-label="Comments">
+    <script
+      src="https://utteranc.es/client.js"
+      repo="agustinmista/website"
+      issue-term="pathname"
+      label="post"
+      theme="github-light"
+      crossorigin="anonymous"
+      async
+    ></script>
+    <script>
+      (function () {
+        var theme = document.documentElement.getAttribute("data-theme");
+        var nodes = document.querySelectorAll(
+          'script[src*="utteranc.es/client.js"]'
+        );
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].setAttribute(
+            "theme",
+            theme === "dark" ? "photon-dark" : "github-light"
+          );
+        }
+      })();
+    </script>
+  </section>
+</div>

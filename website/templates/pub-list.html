@@ -1,17 +1,24 @@
-$for(pubs)$
-<article>
-  <p>
-    <strong> <a href="$url$">$title$</a> </strong>
-    <br />
-    <strong> $authors$ </strong>
-    <br />
-    $venue$ ($year$) $if(comment)$
-    <br />
-    $comment$ $endif$
-  </p>
-  <div role="group" style="width: 15%; align-items: right">
-    $if(pdf)$ <a role="button" class="primary" href="$pdf$">PDF</a> $endif$
-    $if(cite)$ <a role="button" class="secondary" href="$cite$">CITE</a> $endif$
-  </div>
-</article>
-$endfor$
+<div class="pub-list">
+  $for(pubs)$
+  <article class="pub-row">
+    <div class="pub-year" aria-hidden="true">$year$</div>
+    <div class="pub-main">
+      <h2 class="pub-title"><a href="$url$">$title$</a></h2>
+      <p class="pub-authors">$authors$</p>
+      <p class="pub-venue">
+        $venue$ <span class="pub-venue-year">($year$)</span>
+      </p>
+      $if(comment)$
+      <p class="pub-comment">$comment$</p>
+      $endif$
+      <div class="actions" role="group" aria-label="Publication actions">
+        $if(pdf)$
+        <a class="button button-primary" href="$pdf$">PDF</a>
+        $endif$ $if(cite)$
+        <a class="button button-ghost" href="$cite$">CITE</a>
+        $endif$
+      </div>
+    </div>
+  </article>
+  $endfor$
+</div>
