@@ -12,11 +12,11 @@ I'm currently working as a Haskell engineer at [Tweag](https://tweag.io) (part o
 I also write about [random stuff](/blog) sometimes. Not as much as I'd like, though.
 </article>
 
-<h3 id="latest-posts"><span>Latest posts</span><a class="section-more" href="/blog">All posts</a></h3>
+<h3 id="blog"><span>Latest posts</span><a class="section-more" href="/blog">All posts</a></h3>
 
 <article>$partial("templates/post-list-compact.html")$</article>
 
-<h3 id="latest-publications"><span>Latest publications</span><a class="section-more" href="/pubs">All publications</a></h3>
+<h3 id="pubs"><span>Latest publications</span><a class="section-more" href="/pubs">All publications</a></h3>
 
 <article>$partial("templates/pub-list-compact.html")$</article>
 

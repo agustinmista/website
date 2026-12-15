@@ -173,6 +173,38 @@
     }
   }
 
+  function updateNavHrefs() {
+    var nav = document.getElementById("site-nav");
+    if (!nav) {
+      return;
+    }
+    var currentPath = window.location.pathname
+      .replace(/\/index\.html$/, "")
+      .replace(/\/+$/, "");
+    var onHome = currentPath === "" || currentPath === "/";
+
+    if (onHome) {
+      return;
+    }
+
+    var links = nav.querySelectorAll("a[data-archive]");
+    for (var i = 0; i < links.length; i++) {
+      var override = (links[i].getAttribute("data-archive") || "").trim();
+      var path = override;
+      if (!path) {
+        var anchor = (links[i].getAttribute("href") || "").split("#")[1];
+        if (!anchor) {
+          continue;
+        }
+        path = "/" + anchor.replace(/^\/+/, "");
+      }
+      if (path.charAt(0) !== "/") {
+        path = "/" + path;
+      }
+      links[i].setAttribute("href", path);
+    }
+  }
+
   function highlightNav() {
     var nav = document.getElementById("site-nav");
     if (!nav) {
@@ -204,6 +236,7 @@
 
   function init() {
     initTheme();
+    updateNavHrefs();
     highlightNav();
   }
 
