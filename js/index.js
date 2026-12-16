@@ -66,22 +66,17 @@
   function captureUtteranceConfig(script) {
     return {
       src: script.getAttribute("src") || "https://utteranc.es/client.js",
-      repo:
-        script.getAttribute("repo") || utteranceDefaults().repo,
+      repo: script.getAttribute("repo") || utteranceDefaults().repo,
       "issue-term":
-        script.getAttribute("issue-term") ||
-        utteranceDefaults()["issue-term"],
+        script.getAttribute("issue-term") || utteranceDefaults()["issue-term"],
       label: script.getAttribute("label") || utteranceDefaults().label,
       crossorigin:
-        script.getAttribute("crossorigin") ||
-        utteranceDefaults().crossorigin,
+        script.getAttribute("crossorigin") || utteranceDefaults().crossorigin,
     };
   }
 
   function syncUtterances(theme, rebuild) {
-    var script = document.querySelector(
-      'script[src*="utteranc.es/client.js"]'
-    );
+    var script = document.querySelector('script[src*="utteranc.es/client.js"]');
     var container =
       document.getElementById("comments") || (script && script.parentNode);
     if (!container) {
@@ -107,7 +102,7 @@
     }
 
     var rendered = container.querySelector(
-      "iframe.utterances-frame, .utterances, iframe[src*='utteranc.es']"
+      "iframe.utterances-frame, .utterances, iframe[src*='utteranc.es']",
     );
     if (!rendered && (!script || !scriptChanged)) {
       return;
@@ -173,38 +168,6 @@
     }
   }
 
-  function updateNavHrefs() {
-    var nav = document.getElementById("site-nav");
-    if (!nav) {
-      return;
-    }
-    var currentPath = window.location.pathname
-      .replace(/\/index\.html$/, "")
-      .replace(/\/+$/, "");
-    var onHome = currentPath === "" || currentPath === "/";
-
-    if (onHome) {
-      return;
-    }
-
-    var links = nav.querySelectorAll("a[data-archive]");
-    for (var i = 0; i < links.length; i++) {
-      var override = (links[i].getAttribute("data-archive") || "").trim();
-      var path = override;
-      if (!path) {
-        var anchor = (links[i].getAttribute("href") || "").split("#")[1];
-        if (!anchor) {
-          continue;
-        }
-        path = "/" + anchor.replace(/^\/+/, "");
-      }
-      if (path.charAt(0) !== "/") {
-        path = "/" + path;
-      }
-      links[i].setAttribute("href", path);
-    }
-  }
-
   function highlightNav() {
     var nav = document.getElementById("site-nav");
     if (!nav) {
@@ -236,7 +199,6 @@
 
   function init() {
     initTheme();
-    updateNavHrefs();
     highlightNav();
   }
 
