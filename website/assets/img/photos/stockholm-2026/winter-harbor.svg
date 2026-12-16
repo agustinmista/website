@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <defs>
+    <linearGradient id="twilight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2c46"/>
+      <stop offset="0.5" stop-color="#4c6282"/>
+      <stop offset="0.78" stop-color="#9ba7b7"/>
+      <stop offset="1" stop-color="#d4d6da"/>
+    </linearGradient>
+    <linearGradient id="harbor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a6279"/>
+      <stop offset="1" stop-color="#121c29"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffdd9a" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#ffc870" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffc870" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.88" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#twilight)"/>
+  <g fill="#2a3444" opacity="0.8">
+    <rect x="0" y="250" width="95" height="90"/>
+    <rect x="88" y="225" width="120" height="115"/>
+    <rect x="200" y="265" width="80" height="75"/>
+    <rect x="560" y="245" width="105" height="95"/>
+    <rect x="655" y="220" width="145" height="120"/>
+  </g>
+  <g fill="#e6e8ea" opacity="0.78">
+    <polygon points="0,250 95,218 95,250"/>
+    <polygon points="88,225 148,185 208,225"/>
+    <polygon points="200,265 240,235 280,265"/>
+    <polygon points="560,245 612,205 665,245"/>
+    <polygon points="655,220 727,175 800,220"/>
+  </g>
+  <g fill="#f5cf8a" opacity="0.72">
+    <rect x="24" y="278" width="12" height="16"/>
+    <rect x="54" y="278" width="12" height="16"/>
+    <rect x="118" y="262" width="14" height="18"/>
+    <rect x="158" y="262" width="14" height="18"/>
+    <rect x="606" y="276" width="14" height="18"/>
+    <rect x="642" y="276" width="14" height="18"/>
+    <rect x="710" y="256" width="14" height="18"/>
+    <rect x="752" y="256" width="14" height="18"/>
+  </g>
+  <rect y="340" width="800" height="260" fill="url(#harbor)"/>
+  <g opacity="0.5">
+    <rect x="0" y="342" width="800" height="26" fill="#d8dde2"/>
+    <path d="M0 380 Q200 360 400 378 Q600 396 800 372 L800 392 Q600 416 400 398 Q200 380 0 402 Z" fill="#e9ebec" opacity="0.32"/>
+  </g>
+  <g>
+    <circle cx="170" cy="305" r="70" fill="url(#lamp)"/>
+    <rect x="167" y="280" width="6" height="120" fill="#1c232d"/>
+    <rect x="150" y="278" width="40" height="8" rx="2" fill="#202833"/>
+    <rect x="162" y="284" width="16" height="20" fill="#ffe3a3" opacity="0.9"/>
+  </g>
+  <g>
+    <circle cx="640" cy="315" r="56" fill="url(#lamp)"/>
+    <rect x="638" y="290" width="5" height="110" fill="#1c232d"/>
+    <rect x="625" y="288" width="31" height="7" rx="2" fill="#202833"/>
+    <rect x="633" y="293" width="13" height="17" fill="#ffe3a3" opacity="0.9"/>
+  </g>
+  <g>
+    <path d="M260 448 Q330 430 470 442 L450 488 Q350 500 280 484 Z" fill="#1a222d"/>
+    <path d="M285 440 Q360 420 455 438" stroke="#e3e6e8" stroke-width="8" fill="none" opacity="0.75" stroke-linecap="round"/>
+    <rect x="370" y="352" width="5" height="92" fill="#2a3039"/>
+    <path d="M374 355 L374 430 L430 430 Z" fill="#dde1e4" opacity="0.55"/>
+    <path d="M368 360 L368 428 L318 428 Z" fill="#b9c2cb" opacity="0.42"/>
+  </g>
+  <g>
+    <path d="M540 470 Q590 458 665 466 L652 498 Q595 506 552 492 Z" fill="#141b24"/>
+    <rect x="603" y="392" width="4" height="78" fill="#262d36"/>
+  </g>
+  <g fill="none" stroke="#e2e7ec" stroke-width="2" opacity="0.3">
+    <path d="M160 390 Q180 420 162 460"/>
+    <path d="M170 398 Q150 430 166 476"/>
+    <path d="M642 388 Q660 418 644 456"/>
+    <path d="M632 396 Q616 426 634 464"/>
+  </g>
+  <g fill="#f1f4f6" opacity="0.78">
+    <circle cx="80" cy="120" r="2.6"/>
+    <circle cx="154" cy="80" r="1.8"/>
+    <circle cx="260" cy="150" r="2.2"/>
+    <circle cx="345" cy="95" r="1.6"/>
+    <circle cx="430" cy="180" r="2.4"/>
+    <circle cx="520" cy="110" r="1.9"/>
+    <circle cx="620" cy="160" r="2.5"/>
+    <circle cx="715" cy="105" r="2"/>
+    <circle cx="760" cy="195" r="1.7"/>
+    <circle cx="205" cy="210" r="1.6"/>
+    <circle cx="475" cy="255" r="1.8"/>
+    <circle cx="90" cy="320" r="1.6"/>
+  </g>
+  <rect width="800" height="600" filter="url(#grain)" opacity="0.5"/>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9db8cc"/>
+      <stop offset="0.55" stop-color="#d9d2c6"/>
+      <stop offset="1" stop-color="#f1d3b6"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d8798"/>
+      <stop offset="1" stop-color="#2c3b48"/>
+    </linearGradient>
+    <linearGradient id="houseWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d58a56"/>
+      <stop offset="1" stop-color="#a85c36"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <g opacity="0.35" fill="#f7e8d8">
+    <ellipse cx="180" cy="120" rx="160" ry="22"/>
+    <ellipse cx="600" cy="90" rx="200" ry="18"/>
+  </g>
+  <g>
+    <rect x="30" y="255" width="105" height="165" fill="#b0673e"/>
+    <polygon points="30,255 82,205 135,255" fill="#8c4c2d"/>
+    <rect x="135" y="225" width="120" height="195" fill="#c98350"/>
+    <polygon points="135,225 195,170 255,225" fill="#9d5a35"/>
+    <rect x="255" y="245" width="110" height="175" fill="#d9a066"/>
+    <polygon points="255,245 310,198 365,245" fill="#b57a48"/>
+    <rect x="365" y="215" width="135" height="205" fill="#a95a3f"/>
+    <polygon points="365,215 432,160 500,215" fill="#7f412e"/>
+    <rect x="500" y="250" width="110" height="170" fill="#cf8f5e"/>
+    <polygon points="500,250 555,202 610,250" fill="#a26740"/>
+    <rect x="610" y="230" width="135" height="190" fill="#b96b45"/>
+    <polygon points="610,230 678,178 745,230" fill="#8a4c31"/>
+    <rect x="745" y="260" width="55" height="160" fill="#c98350"/>
+  </g>
+  <g fill="#3a2c24" opacity="0.78">
+    <rect x="52" y="285" width="16" height="24"/><rect x="88" y="285" width="16" height="24"/>
+    <rect x="52" y="340" width="16" height="24"/><rect x="88" y="340" width="16" height="24"/>
+    <rect x="160" y="260" width="16" height="26"/><rect x="200" y="260" width="16" height="26"/>
+    <rect x="160" y="320" width="16" height="26"/><rect x="200" y="320" width="16" height="26"/>
+    <rect x="282" y="278" width="15" height="24"/><rect x="320" y="278" width="15" height="24"/>
+    <rect x="282" y="335" width="15" height="24"/><rect x="320" y="335" width="15" height="24"/>
+    <rect x="392" y="252" width="18" height="28"/><rect x="438" y="252" width="18" height="28"/>
+    <rect x="392" y="318" width="18" height="28"/><rect x="438" y="318" width="18" height="28"/>
+    <rect x="522" y="282" width="15" height="24"/><rect x="562" y="282" width="15" height="24"/>
+    <rect x="522" y="338" width="15" height="24"/><rect x="562" y="338" width="15" height="24"/>
+    <rect x="636" y="262" width="17" height="27"/><rect x="682" y="262" width="17" height="27"/>
+    <rect x="636" y="324" width="17" height="27"/><rect x="682" y="324" width="17" height="27"/>
+    <rect x="762" y="292" width="14" height="22"/><rect x="762" y="342" width="14" height="22"/>
+  </g>
+  <g fill="#f6cf86" opacity="0.55">
+    <rect x="160" y="320" width="16" height="26"/>
+    <rect x="392" y="318" width="18" height="28"/>
+    <rect x="682" y="262" width="17" height="27"/>
+  </g>
+  <rect y="420" width="800" height="180" fill="url(#water)"/>
+  <g opacity="0.42">
+    <rect x="30" y="435" width="105" height="90" fill="#b0673e"/>
+    <rect x="135" y="430" width="120" height="105" fill="#c98350"/>
+    <rect x="255" y="432" width="110" height="92" fill="#d9a066"/>
+    <rect x="365" y="428" width="135" height="110" fill="#a95a3f"/>
+    <rect x="500" y="434" width="110" height="92" fill="#cf8f5e"/>
+    <rect x="610" y="430" width="135" height="102" fill="#b96b45"/>
+  </g>
+  <g fill="none" stroke="#e7e0d5" stroke-width="2" opacity="0.35">
+    <path d="M30 500 Q150 490 270 502"/>
+    <path d="M330 525 Q480 512 620 528"/>
+    <path d="M120 555 Q300 545 470 558"/>
+    <path d="M520 570 Q640 560 775 572"/>
+  </g>
+  <rect width="800" height="600" filter="url(#grain)" opacity="0.55"/>
+</svg>

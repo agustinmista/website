@@ -1,0 +1,59 @@
+<div class="page photo-page">
+  <header class="page-header photo-header">
+    <p class="page-meta photo-kicker">
+      <a class="photo-back" href="/photos">⇐ All collections</a>
+    </p>
+    <h1 class="page-title">$title$</h1>
+    <p class="photo-meta-line">
+      <time datetime="$dateIso$">$date$</time>
+      $if(location)$
+      <span aria-hidden="true">·</span>
+      <span>$location$</span>
+      $endif$
+      <span aria-hidden="true">·</span>
+      <span>$photoCount$ photos</span>
+    </p>
+    $if(description)$
+    <p class="lede">$description$</p>
+    $endif$
+    $if(tags)$
+    <ul class="tag-list" aria-label="Tags">
+      $for(tags)$
+      <li><span class="tag">$tag$</span></li>
+      $endfor$
+    </ul>
+    $endif$
+  </header>
+
+  <article class="prose photo-intro">
+    $body$
+  </article>
+
+  <section class="photo-sheet" aria-label="Photo contact sheet">
+    <ul class="photo-grid">
+      $for(photos)$
+      <li class="photo-cell">
+        <button
+          type="button"
+          class="photo-tile"
+          data-photo-open
+          data-gallery="$collectionSlug$"
+          data-collection-title="$collectionTitle$"
+          data-collection-date="$collectionDate$"
+          data-collection-location="$collectionLocation$"
+          data-collection-url="$collectionUrl$"
+          aria-label="Open photo from $collectionTitle$"
+        >
+          <span class="photo-frame">
+            <img src="$url$" alt="" loading="lazy" decoding="async" />
+          </span>
+        </button>
+      </li>
+      $endfor$
+    </ul>
+  </section>
+
+  <footer class="photo-footer">
+    <a class="button button-ghost" href="/photos">All collections</a>
+  </footer>
+</div>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <defs>
+    <linearGradient id="table" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9855b"/>
+      <stop offset="0.5" stop-color="#956642"/>
+      <stop offset="1" stop-color="#6f4a30"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.42" cy="0.38" r="0.72">
+      <stop offset="0" stop-color="#fff0d2" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#e4b982" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#3e2818" stop-opacity="0.38"/>
+    </radialGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf6ec"/>
+      <stop offset="1" stop-color="#d8cfbf"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#table)"/>
+  <g stroke="#7c5234" stroke-width="2" opacity="0.32">
+    <line x1="0" y1="150" x2="800" y2="120"/>
+    <line x1="0" y1="310" x2="800" y2="286"/>
+    <line x1="0" y1="470" x2="800" y2="450"/>
+    <line x1="140" y1="0" x2="190" y2="600"/>
+    <line x1="510" y1="0" x2="555" y2="600"/>
+  </g>
+  <rect width="800" height="600" fill="url(#light)"/>
+  <ellipse cx="390" cy="330" rx="240" ry="160" fill="#2b1a0e" opacity="0.3" filter="url(#shadow)"/>
+  <g transform="translate(330 300)">
+    <ellipse cx="0" cy="72" rx="150" ry="101" fill="#f2e8d8"/>
+    <ellipse cx="0" cy="68" rx="132" ry="86" fill="#e4d7c2"/>
+    <ellipse cx="0" cy="76" rx="102" ry="64" fill="#cbbba2"/>
+    <ellipse cx="0" cy="74" rx="88" ry="55" fill="#6b4024"/>
+    <ellipse cx="0" cy="70" rx="74" ry="45" fill="#4c2a14"/>
+    <path d="M-44 58 Q-8 34 34 50 Q56 60 26 72 Q-14 84 -40 74 Q-60 66 -44 58 Z" fill="#d6a25d" opacity="0.65"/>
+    <path d="M-18 52 Q12 42 32 56" stroke="#f2d4a2" stroke-width="5" fill="none" opacity="0.6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(570 390)">
+    <ellipse cx="8" cy="68" rx="118" ry="82" fill="#2b1a0e" opacity="0.32" filter="url(#shadow)"/>
+    <ellipse cx="0" cy="0" rx="112" ry="78" fill="#512b12"/>
+    <ellipse cx="0" cy="0" rx="100" ry="68" fill="#d9a65b"/>
+    <path d="M-62 -6 Q-30 -46 18 -34 Q68 -20 66 12 Q62 42 16 50 Q-34 58 -62 30 Q-78 14 -62 -6 Z" fill="#c58a43"/>
+    <path d="M-52 0 Q-22 -34 18 -24 Q54 -14 50 10 Q46 32 10 38 Q-28 44 -50 22 Q-64 12 -52 0 Z" fill="#e4bc7b" opacity="0.8"/>
+    <path d="M-40 6 Q-18 -20 8 -16 Q34 -10 30 8 Q28 22 4 26 Q-22 30 -38 18 Q-48 12 -40 6 Z" fill="#b97a37"/>
+    <path d="M-24 8 Q-8 -8 10 -4 Q24 2 18 12 Q12 20 -6 20 Q-18 20 -24 8 Z" fill="#dca961"/>
+    <g fill="#f4e2be" opacity="0.8">
+      <ellipse cx="-46" cy="-30" rx="5" ry="2.4" transform="rotate(24 -46 -30)"/>
+      <ellipse cx="40" cy="34" rx="5" ry="2.4" transform="rotate(-18 40 34)"/>
+      <ellipse cx="58" cy="-22" rx="4" ry="2" transform="rotate(40 58 -22)"/>
+    </g>
+  </g>
+  <g fill="#f4e7cf" opacity="0.75">
+    <circle cx="160" cy="470" r="2"/>
+    <circle cx="196" cy="436" r="1.6"/>
+    <circle cx="676" cy="200" r="2"/>
+    <circle cx="708" cy="232" r="1.5"/>
+    <circle cx="238" cy="154" r="1.7"/>
+  </g>
+  <path d="M655 126 Q700 118 706 160 Q696 176 672 160" stroke="#f5eddd" stroke-width="2" fill="none" opacity="0.35"/>
+  <rect width="800" height="600" filter="url(#grain)" opacity="0.55"/>
+</svg>

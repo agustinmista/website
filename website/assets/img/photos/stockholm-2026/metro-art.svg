@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <defs>
+    <linearGradient id="cave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102a43"/>
+      <stop offset="0.55" stop-color="#1f4b73"/>
+      <stop offset="1" stop-color="#0c1c2d"/>
+    </linearGradient>
+    <radialGradient id="tunnelLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d9f2ff" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#6fb6e0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6fb6e0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#122f49"/>
+      <stop offset="1" stop-color="#081521"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#cave)"/>
+  <path d="M40 600 Q30 360 110 190 Q230 -10 400 40 Q570 -10 690 190 Q770 360 760 600 Z" fill="#173a5b"/>
+  <path d="M120 600 Q115 390 185 235 Q270 80 400 115 Q530 80 615 235 Q685 390 680 600 Z" fill="#265d87"/>
+  <path d="M210 600 Q205 420 260 295 Q315 180 400 200 Q485 180 540 295 Q595 420 590 600 Z" fill="#3f86ae"/>
+  <ellipse cx="400" cy="360" rx="190" ry="160" fill="url(#tunnelLight)"/>
+  <g fill="#8fd0ee" opacity="0.32">
+    <polygon points="120,470 165,360 205,330 215,420 175,520"/>
+    <polygon points="680,470 635,360 595,330 585,420 625,520"/>
+    <polygon points="180,300 230,220 280,205 255,285"/>
+    <polygon points="620,300 570,220 520,205 545,285"/>
+    <polygon points="300,160 350,115 400,108 370,175"/>
+    <polygon points="500,160 450,115 400,108 430,175"/>
+  </g>
+  <g fill="#e9f6ff" opacity="0.28">
+    <polygon points="150,420 185,345 198,390 178,465"/>
+    <polygon points="650,420 615,345 602,390 622,465"/>
+    <polygon points="330,140 370,112 390,132 360,172"/>
+    <polygon points="470,140 430,112 410,132 440,172"/>
+  </g>
+  <path d="M0 505 Q400 465 800 505 L800 600 L0 600 Z" fill="url(#floor)"/>
+  <path d="M210 600 Q300 520 400 515 Q500 520 590 600 Z" fill="#4f9bc4" opacity="0.18"/>
+  <g fill="none" stroke="#b6e1f4" stroke-width="1.5" opacity="0.22">
+    <path d="M250 560 Q330 535 400 532 Q470 535 550 560"/>
+    <path d="M300 582 Q355 565 400 563 Q445 565 500 582"/>
+  </g>
+  <g fill="#0a1724">
+    <ellipse cx="400" cy="468" rx="42" ry="9"/>
+    <rect x="386" y="430" width="28" height="38" rx="4"/>
+    <circle cx="400" cy="424" r="9"/>
+  </g>
+  <g fill="#f8d48a" opacity="0.65">
+    <circle cx="115" cy="365" r="5"/>
+    <circle cx="685" cy="365" r="5"/>
+    <circle cx="235" cy="175" r="4"/>
+    <circle cx="565" cy="175" r="4"/>
+  </g>
+  <rect width="800" height="600" filter="url(#grain)" opacity="0.5"/>
+</svg>

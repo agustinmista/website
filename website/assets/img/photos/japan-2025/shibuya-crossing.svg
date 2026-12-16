@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#181a3a"/>
+      <stop offset="0.45" stop-color="#463a72"/>
+      <stop offset="0.72" stop-color="#c4637a"/>
+      <stop offset="1" stop-color="#f0a06b"/>
+    </linearGradient>
+    <linearGradient id="street" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#27273b"/>
+      <stop offset="1" stop-color="#101018"/>
+    </linearGradient>
+    <radialGradient id="neonPink" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff5d9e" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ff5d9e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="neonCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#62e8ff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#62e8ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.17"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#dusk)"/>
+  <g fill="#1b1c2c">
+    <rect x="0" y="150" width="130" height="270"/>
+    <rect x="115" y="205" width="105" height="215"/>
+    <rect x="580" y="170" width="120" height="250"/>
+    <rect x="675" y="120" width="125" height="300"/>
+    <rect x="390" y="235" width="95" height="185"/>
+  </g>
+  <g fill="#f5d27a" opacity="0.75">
+    <rect x="22" y="175" width="12" height="18"/><rect x="48" y="175" width="12" height="18"/>
+    <rect x="22" y="215" width="12" height="18"/><rect x="78" y="215" width="12" height="18"/>
+    <rect x="135" y="230" width="10" height="14"/><rect x="168" y="230" width="10" height="14"/>
+    <rect x="135" y="265" width="10" height="14"/><rect x="181" y="265" width="10" height="14"/>
+    <rect x="612" y="195" width="10" height="14"/><rect x="642" y="195" width="10" height="14"/>
+    <rect x="612" y="240" width="10" height="14"/><rect x="660" y="240" width="10" height="14"/>
+    <rect x="700" y="150" width="11" height="15"/><rect x="735" y="150" width="11" height="15"/>
+    <rect x="700" y="205" width="11" height="15"/><rect x="754" y="205" width="11" height="15"/>
+    <rect x="410" y="258" width="9" height="13"/><rect x="442" y="258" width="9" height="13"/>
+  </g>
+  <ellipse cx="220" cy="310" rx="70" ry="34" fill="url(#neonCyan)"/>
+  <ellipse cx="560" cy="280" rx="84" ry="40" fill="url(#neonPink)"/>
+  <rect x="150" y="290" width="14" height="120" fill="#ff6aa8" opacity="0.85"/>
+  <rect x="700" y="250" width="12" height="140" fill="#5fe4ff" opacity="0.8"/>
+  <rect x="0" y="410" width="800" height="190" fill="url(#street)"/>
+  <g fill="#f4efe3" opacity="0.82">
+    <polygon points="120,600 240,420 270,420 180,600"/>
+    <polygon points="270,600 350,420 375,420 325,600"/>
+    <polygon points="430,600 405,420 430,420 520,600"/>
+    <polygon points="580,600 465,420 490,420 680,600"/>
+    <polygon points="60,600 215,420 232,420 100,600"/>
+  </g>
+  <g fill="#f9d7a2" opacity="0.5">
+    <rect x="0" y="395" width="800" height="15"/>
+  </g>
+  <g fill="#12121c">
+    <ellipse cx="260" cy="482" rx="14" ry="34"/>
+    <ellipse cx="318" cy="508" rx="12" ry="28"/>
+    <ellipse cx="500" cy="470" rx="15" ry="36"/>
+    <ellipse cx="556" cy="510" rx="12" ry="29"/>
+    <circle cx="260" cy="440" r="9"/><circle cx="318" cy="474" r="8"/>
+    <circle cx="500" cy="426" r="9"/><circle cx="556" cy="474" r="8"/>
+    <circle cx="188" cy="520" r="7"/><circle cx="626" cy="522" r="7"/>
+  </g>
+  <rect width="800" height="600" filter="url(#grain)" opacity="0.5"/>
+</svg>

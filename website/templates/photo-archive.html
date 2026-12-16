@@ -1,0 +1,44 @@
+<header class="page-header">
+  <h1 class="page-title">Photos</h1>
+  <p class="lede">Photo collections with some of my favorite memories.</p>
+</header>
+
+$if(tagFilter)$
+<div class="photo-filter" role="group" aria-label="Filter collections by tag">
+  $tagFilter$
+</div>
+$endif$
+
+<div class="photo-collections">
+  $for(collections)$
+  <article class="photo-collection-card" data-tags="$tagsAttr$">
+    <a
+      class="photo-collection-cover"
+      href="$url$"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <img src="$cover$" alt="" loading="lazy" decoding="async" />
+    </a>
+    <div class="photo-collection-body">
+      <p class="page-meta">
+        <time datetime="$dateIso$">$date$</time>
+        $if(location)$ · <span>$location$</span>
+        $endif$ · $photoCount$ photos
+      </p>
+      <h2 class="photo-collection-title">
+        <a href="$url$">$title$</a>
+      </h2>
+      $if(description)$
+      <p class="photo-collection-desc">$description$</p>
+      $endif$ $if(tags)$
+      <ul class="tag-list" aria-label="Tags">
+        $for(tags)$
+        <li><span class="tag">$tag$</span></li>
+        $endfor$
+      </ul>
+      $endif$
+    </div>
+  </article>
+  $endfor$
+</div>

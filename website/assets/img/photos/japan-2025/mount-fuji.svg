@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22334f"/>
+      <stop offset="0.42" stop-color="#6f7fa7"/>
+      <stop offset="0.72" stop-color="#e3a6a0"/>
+      <stop offset="1" stop-color="#f6d8b8"/>
+    </linearGradient>
+    <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#334a66"/>
+      <stop offset="1" stop-color="#1e2d42"/>
+    </linearGradient>
+    <linearGradient id="hills" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f3f4f"/>
+      <stop offset="1" stop-color="#18222d"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3d6" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#f7c9a4" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f7c9a4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="590" cy="190" r="120" fill="url(#sun)"/>
+  <circle cx="590" cy="190" r="34" fill="#fff0d2" opacity="0.9"/>
+  <g fill="#e8d6d9" opacity="0.35">
+    <ellipse cx="190" cy="170" rx="130" ry="12"/>
+    <ellipse cx="420" cy="120" rx="180" ry="9"/>
+    <ellipse cx="640" cy="260" rx="150" ry="11"/>
+  </g>
+  <path d="M0 505 L260 320 L400 208 L540 320 L800 505 L800 600 L0 600 Z" fill="url(#mountain)"/>
+  <path d="M400 208 L400 300 L350 322 L375 310 L400 332 L430 305 L455 325 L470 300 L505 322 L470 270 L440 284 L420 250 Z" fill="#f0eef0" opacity="0.92"/>
+  <path d="M0 520 Q160 455 320 505 Q470 550 610 492 Q720 450 800 495 L800 600 L0 600 Z" fill="url(#hills)"/>
+  <path d="M0 558 Q190 515 360 552 Q540 590 800 540 L800 600 L0 600 Z" fill="#121a22" opacity="0.88"/>
+  <g stroke="#f7e4d0" stroke-width="1.2" opacity="0.35" fill="none">
+    <path d="M120 470 Q250 445 360 468"/>
+    <path d="M470 472 Q580 448 700 465"/>
+  </g>
+  <rect width="800" height="600" filter="url(#grain)" opacity="0.55"/>
+</svg>

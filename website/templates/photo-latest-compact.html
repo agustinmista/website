@@ -1,0 +1,21 @@
+<ul class="photo-strip" aria-label="Latest photos">
+  $for(recent_photos)$
+  <li class="photo-cell">
+    <button
+      type="button"
+      class="photo-tile"
+      data-photo-open
+      data-gallery="recent"
+      data-collection-title="$collectionTitle$"
+      data-collection-date="$collectionDate$"
+      data-collection-location="$collectionLocation$"
+      data-collection-url="$collectionUrl$"
+      aria-label="Open photo from $collectionTitle$"
+    >
+      <span class="photo-frame">
+        <img src="$url$" alt="" loading="lazy" decoding="async" />
+      </span>
+    </button>
+  </li>
+  $endfor$
+</ul>

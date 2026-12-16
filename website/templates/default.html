@@ -63,12 +63,60 @@
         </a>
 
         <div class="head-tools">
-          <nav class="nav" id="site-nav" aria-label="Primary">
-            <a href="/blog">Blog</a>
-            <a href="/pubs">Publications</a>
-            <a href="/#contact">Contact</a>
-          </nav>
+          <div class="head-contact" role="group" aria-label="Contact">
+            <span class="head-item">
+              <span class="head-kicker">Email</span>
+              <a
+                class="head-email"
+                href="javascript:location='mailto:\u0061\u0067\u0075\u0073\u0074\u0069\u006e\u0040\u006d\u0069\u0073\u0074\u0061\u002e\u006d\u0065';void 0"
+                ><script type="text/javascript">
+                  document.write(
+                    "\u0061\u0067\u0075\u0073\u0074\u0069\u006e\u0040\u006d\u0069\u0073\u0074\u0061\u002e\u006d\u0065",
+                  );
+                </script></a
+              >
+            </span>
+            <span class="head-item">
+              <span class="head-kicker">GitHub</span>
+              <a
+                class="head-handle"
+                href="https://github.com/agustinmista"
+                rel="me"
+                >@agustinmista</a
+              >
+            </span>
+            <span class="head-item">
+              <span class="head-kicker">LinkedIn</span>
+              <a
+                class="head-handle"
+                href="https://linkedin.com/in/agustinmista"
+                rel="me"
+                >/in/agustinmista</a
+              >
+            </span>
+          </div>
 
+          <div class="head-bar">
+            <nav class="nav" id="site-nav" aria-label="Primary">
+              <a href="/">Home</a>
+              <a href="/photos">Photos</a>
+              <a href="/blog">Blog</a>
+              <a href="/pubs">Publications</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap page-main" id="content">$body$</main>
+
+    <footer class="site-foot">
+      <div class="wrap foot-inner">
+        <div class="foot-meta">
+          <p>Built using <a href="https://jaspervdj.be/hakyll">Hakyll</a></p>
+          <p>
+            <a href="https://github.com/agustinmista/website">Source code</a>
+          </p>
           <button
             class="theme-toggle"
             id="theme-toggle"
@@ -100,17 +148,6 @@
             <span class="theme-toggle-label">Light</span>
           </button>
         </div>
-      </div>
-    </header>
-
-    <main class="wrap page-main" id="content">$body$</main>
-
-    <footer class="site-foot">
-      <div class="wrap foot-inner">
-        <p>Built using <a href="https://jaspervdj.be/hakyll">Hakyll</a></p>
-        <p>
-          <a href="https://github.com/agustinmista/website">Source code</a>
-        </p>
       </div>
     </footer>
   </body>

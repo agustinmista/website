@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1410"/>
+      <stop offset="0.55" stop-color="#7a2a1b"/>
+      <stop offset="1" stop-color="#d98a4f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.52" r="0.42">
+      <stop offset="0" stop-color="#ffdda6" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#f2a45c" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f2a45c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gate" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8e2c1c"/>
+      <stop offset="0.5" stop-color="#d64b2f"/>
+      <stop offset="1" stop-color="#8e2c1c"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <path d="M0 600 L330 330 L470 330 L800 600 Z" fill="#3a1c14" opacity="0.72"/>
+  <path d="M330 330 L470 330 L800 600 L0 600 Z" fill="#c87a48" opacity="0.18"/>
+  <g>
+    <path d="M95 150 L705 150 L680 205 L120 205 Z" fill="url(#gate)"/>
+    <rect x="150" y="200" width="34" height="400" fill="url(#gate)"/>
+    <rect x="616" y="200" width="34" height="400" fill="url(#gate)"/>
+  </g>
+  <g>
+    <path d="M185 225 L615 225 L595 270 L205 270 Z" fill="url(#gate)" opacity="0.95"/>
+    <rect x="228" y="265" width="25" height="335" fill="url(#gate)" opacity="0.95"/>
+    <rect x="547" y="265" width="25" height="335" fill="url(#gate)" opacity="0.95"/>
+  </g>
+  <g>
+    <path d="M258 285 L542 285 L526 318 L274 318 Z" fill="url(#gate)" opacity="0.9"/>
+    <rect x="292" y="314" width="17" height="286" fill="url(#gate)" opacity="0.9"/>
+    <rect x="491" y="314" width="17" height="286" fill="url(#gate)" opacity="0.9"/>
+  </g>
+  <g>
+    <path d="M312 330 L488 330 L476 354 L324 354 Z" fill="url(#gate)" opacity="0.85"/>
+    <rect x="336" y="350" width="12" height="250" fill="url(#gate)" opacity="0.85"/>
+    <rect x="452" y="350" width="12" height="250" fill="url(#gate)" opacity="0.85"/>
+  </g>
+  <ellipse cx="400" cy="410" rx="58" ry="44" fill="#ffe7bd" opacity="0.72"/>
+  <ellipse cx="400" cy="410" rx="28" ry="22" fill="#fff4dd" opacity="0.8"/>
+  <g fill="#f6c07f" opacity="0.7">
+    <circle cx="172" cy="255" r="8"/>
+    <circle cx="628" cy="255" r="8"/>
+    <circle cx="242" cy="310" r="5"/>
+    <circle cx="558" cy="310" r="5"/>
+  </g>
+  <rect width="800" height="600" filter="url(#grain)" opacity="0.6"/>
+</svg>
